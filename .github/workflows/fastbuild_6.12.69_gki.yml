@@ -315,6 +315,13 @@ jobs:
             patch -p1 -F 3 < 10_enable_susfs_for_ksu.patch || true
           fi
           
+      - name: 修正 SUSFS task_mmu.c 错位代码
+        if: inputs.susfs_enable
+        run: |
+          cd kernel_workspace/common
+          wget -q https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/other_patch/fix_susfs_task_mmu.py
+          python3 fix_susfs_task_mmu.py fs/proc/task_mmu.c
+
       - name: 应用lz4 1.10.0 & zstd 1.5.7补丁
         if: inputs.lz4_enable
         run: |
